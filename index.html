@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>คำถามเล็กน้อย</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- 🎨 นี่คือส่วนของ CSS ครับ --- */
+        body {
+            font-family: 'Kanit', sans-serif;
+            background: linear-gradient(135deg, #fce4ec, #ffe8e8);
+            display: grid;
+            place-items: center;
+            min-height: 100vh;
+            margin: 0;
+            color: #333;
+        }
+
+        .container {
+            background: white;
+            padding: 2rem 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: all 0.5s ease;
+            max-width: 90%;
+            width: 450px;
+        }
+
+        h1 {
+            color: #d81b60;
+            font-size: 1.8rem;
+            margin-top: 0;
+        }
+        
+        /* สไตล์สำหรับรูปภาพ */
+        .stage-image {
+            max-width: 100%;
+            height: 250px; /* จำกัดความสูงของรูป */
+            object-fit: contain; /* ให้รูปแสดงเต็มแต่ไม่เสียสัดส่วน */
+            border-radius: 10px;
+            margin: 1.5rem 0;
+            border: 3px solid #fce4ec;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+
+        button {
+            font-family: 'Kanit', sans-serif;
+            font-size: 1.1rem;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: 700;
+        }
+        
+        /* ปุ่มสำหรับ Stage 1 */
+        #stage1 button {
+            background-color: #42a5f5;
+            color: white;
+        }
+
+        #stage1 button:hover {
+            background-color: #1e88e5;
+            transform: scale(1.05);
+        }
+
+        /* ปุ่มสำหรับ Stage 2 */
+        #stage2 .yes-btn {
+            background-color: #ff80ab; /* ปุ่ม 'Pen ค่ะ' = 'เป็นค่ะ' */
+            color: white;
+        }
+        
+        #stage2 .no-btn {
+            background-color: #eeeeee; /* ปุ่ม 'ไม่ Pen' */
+            color: #757575;
+        }
+        
+        #stage2 .yes-btn:hover { transform: scale(1.1); }
+        #stage2 .no-btn:hover { background-color: #e0e0e0; transform: scale(1.05); }
+
+        /* ส่วนที่ซ่อนไว้ */
+        #stage2, #result {
+            display: none;
+        }
+
+        /* ส่วนแสดงผลลัพธ์ */
+        #result h1 {
+            color: #4caf50; /* สีเขียวสำหรับความสำเร็จ */
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <div id="stage1">
+            <h1>จากรูปคืออะไรคะ?</h1>
+            <img id="image1" class="stage-image" src="image_pen_girl.png" alt="รูปปากกาผมผู้หญิง">
+            <div class="buttons">
+                <button onclick="checkAnswer('male')">Pen ครับ</button>
+                <button onclick="checkAnswer('female')">Pen ค่ะ</button>
+            </div>
+        </div>
+
+        <div id="stage2">
+            <h1>งั้น... เป็นแฟนกันมั้ยคะ 🥰</h1>
+            <div class="buttons">
+                <button class="yes-btn" onclick="showResult()">Pen ค่ะ</button>
+                <button class="no-btn" onclick="resetGame()">ไม่ Pen</button>
+            </div>
+        </div>
+
+        <div id="result">
+            <h1>เย้! ขอบคุณนะครับบบ❤️</h1>
+            <img id="image_result" class="stage-image" src="image_happy_result.png" alt="รูปแสดงความดีใจ">
+            <p>รักที่สุดเลยครับบบบบ<p>
+        </div>
+
+    </div>
+
+    <script>
+        function checkAnswer(gender) {
+            // ซ่อนคำถามที่ 1
+            document.getElementById('stage1').style.display = 'none';
+            
+            // แสดงคำถามที่ 2 (เป็นแฟนกันมั้ย)
+            document.getElementById('stage2').style.display = 'block';
+        }
+
+        function showResult() {
+            // ซ่อนคำถามที่ 2
+            document.getElementById('stage2').style.display = 'none';
+            
+            // แสดงผลลัพธ์
+            document.getElementById('result').style.display = 'block';
+        }
+
+        function resetGame() {
+            // โหลดหน้าจอใหม่ (กลับไปเริ่ม Stage 1)
+            window.location.reload(); 
+        }
+    </script>
+
+</body>
+</html>
